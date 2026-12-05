@@ -3,11 +3,23 @@ import json, copy, os
 # Palette from the Advent of Code 2026 rail visualizer (adventofcode.com colors).
 BG, DEEP, SURF = "#0f0f23", "#0a0a1a", "#10101a"
 LINE, DIMMER, FAINT = "#333340", "#3b3b52", "#262640"
+# Fill for cards, inputs and buttons (agent panel tool calls, code blocks):
+# one step above the panels, so sections stay quiet.
+RAISED = "#15152b"
+# Pane and panel borders: a dim purple, darker than LINE.
+BORDER = "#2e263b"
 TEXT, BRIGHT, DIM, NARR = "#cccccc", "#ffffff", "#666666", "#9a9ab5"
 GREEN, GREEN_HI, GOLD, SILVER = "#009900", "#00cc00", "#ffff66", "#9999cc"
 RED, RED_SOFT, RED_LIGHT = "#ff0000", "#d93a3a", "#ff6b6b"
 BLUE, ORANGE, CYAN = "#5f8fff", "#ff9933", "#66d9ef"
 RUST, STEEL, SNOW, SNOW_DIM, SAND, JEANS, COAT = "#b4622f", "#8f97ad", "#e6ecff", "#5a6080", "#e8c49a", "#6f7fa8", "#c9cce0"
+
+def tint(color, alpha, base=BG):
+    """Opaque color: `color` at `alpha` (0-1) over `base`. Popovers need this,
+    because a translucent fill lets the code behind them show through."""
+    c = [int(color[i:i + 2], 16) for i in (1, 3, 5)]
+    b = [int(base[i:i + 2], 16) for i in (1, 3, 5)]
+    return "#" + "".join(f"{round(bb + (cc - bb) * alpha):02x}" for cc, bb in zip(c, b))
 
 def s(color, italic=False, bold=False):
     d = {"color": color}
@@ -40,10 +52,10 @@ style = {
     "accents": [GREEN_HI, GOLD, BLUE, RED_LIGHT, ORANGE, CYAN, SILVER],
     "background.appearance": "opaque",
     "background": DEEP,
-    "border": LINE, "border.variant": FAINT, "border.focused": GREEN, "border.selected": GREEN,
+    "border": BORDER, "border.variant": FAINT, "border.focused": GREEN, "border.selected": GREEN,
     "border.transparent": "#00000000", "border.disabled": FAINT,
     "elevated_surface.background": SURF, "surface.background": DEEP,
-    "element.background": FAINT, "element.hover": FAINT, "element.active": LINE,
+    "element.background": RAISED, "element.hover": FAINT, "element.active": LINE,
     "element.selected": FAINT, "element.disabled": SURF,
     "drop_target.background": GREEN + "26",
     "ghost_element.background": "#00000000", "ghost_element.hover": "#ffffff0d",
@@ -61,7 +73,7 @@ style = {
     "panel.indent_guide": FAINT, "panel.indent_guide_active": DIMMER,
     "panel.indent_guide_hover": DIMMER,
     "panel.overlay_background": DEEP, "panel.overlay_hover": FAINT,
-    "pane.focused_border": GREEN, "pane_group.border": LINE,
+    "pane.focused_border": GREEN, "pane_group.border": BORDER,
     "scrollbar.thumb.background": "#9999cc26", "scrollbar.thumb.hover_background": "#9999cc40",
     "scrollbar.thumb.border": "#00000000", "scrollbar.track.background": "#00000000",
     "scrollbar.track.border": "#00000000",
@@ -82,17 +94,17 @@ style = {
     "conflict": ORANGE, "conflict.background": ORANGE + "1a", "conflict.border": ORANGE + "4d",
     "created": GREEN_HI, "created.background": GREEN_HI + "1a", "created.border": GREEN_HI + "4d",
     "deleted": RED_SOFT, "deleted.background": RED + "1a", "deleted.border": RED_SOFT + "4d",
-    "error": RED_LIGHT, "error.background": RED + "1a", "error.border": RED_SOFT + "66",
+    "error": RED_LIGHT, "error.background": tint(RED, 0.12), "error.border": RED_SOFT + "66",
     "hidden": DIM, "hidden.background": SURF, "hidden.border": FAINT,
-    "hint": JEANS, "hint.background": JEANS + "1a", "hint.border": JEANS + "4d",
+    "hint": JEANS, "hint.background": tint(JEANS, 0.12), "hint.border": JEANS + "4d",
     "ignored": DIM, "ignored.background": SURF, "ignored.border": FAINT,
-    "info": BLUE, "info.background": BLUE + "1a", "info.border": BLUE + "4d",
+    "info": BLUE, "info.background": tint(BLUE, 0.12), "info.border": BLUE + "4d",
     "modified": BLUE, "modified.background": BLUE + "1a", "modified.border": BLUE + "4d",
     "predictive": SNOW_DIM, "predictive.background": SURF, "predictive.border": FAINT,
     "renamed": CYAN, "renamed.background": CYAN + "1a", "renamed.border": CYAN + "4d",
     "success": GREEN_HI, "success.background": GREEN_HI + "1a", "success.border": GREEN_HI + "4d",
     "unreachable": DIM, "unreachable.background": SURF, "unreachable.border": FAINT,
-    "warning": ORANGE, "warning.background": ORANGE + "1a", "warning.border": ORANGE + "4d",
+    "warning": ORANGE, "warning.background": tint(ORANGE, 0.12), "warning.border": ORANGE + "4d",
     "version_control.added": GREEN_HI, "version_control.modified": BLUE,
     "version_control.deleted": RED_SOFT, "version_control.conflict": ORANGE,
     "version_control.ignored": DIM, "version_control.renamed": CYAN,

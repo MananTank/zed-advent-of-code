@@ -1,40 +1,17 @@
-# Advent of Code Theme for Zed
+<div align="center">
+  <h1>Advent of Code Theme for Zed</h1>
 
-A dark theme in the colors of [Advent of Code](https://adventofcode.com): the night-sky navy of the puzzle pages, green links and gold stars.
+_A dark theme in the colors of [Advent of Code](https://adventofcode.com)_
 
-## Variants
+</div>
 
-- **Advent of Code**: opaque.
-- **Advent of Code - blurred**: translucent window chrome over a blurred desktop, with a see-through editor, panels and terminal.
+![Zed with the Advent of Code theme](assets/screenshot.png)
 
-## Colors
+Available in **opaque** and **blurred** variants.
 
-| Element | Color |
-| --- | --- |
-| Editor background | `#0f0f23` |
-| Keywords, headings, focus borders | `#00cc00` |
-| Functions, cursor, current line number | `#ffff66` |
-| Types, constructors, selection | `#5f8fff` |
-| Numbers, constants, enum variants | `#ff9933` |
-| Strings | `#e8c49a` |
-| Properties, attributes | `#9999cc` |
-| Tags, `self`/`this`, errors | `#ff6b6b` |
-| Comments | `#6f7fa8` |
+## Installation
 
-## Install
-
-Open the Extensions page in Zed (`cmd-shift-x`), search for **Advent of Code Theme** and click **Install**. Then open the theme selector (`cmd-k cmd-t`) and select a variant.
-
-## Development
-
-`themes/advent-of-code.json` comes from `scripts/generate.py`. Edit the palette there, then run:
-
-```sh
-python3 scripts/generate.py
-```
-
-To try local changes, run `zed: install dev extension` from the command palette and select this folder.
-
-## License
-
-MIT
+1. Open Zed
+2. Press `cmd+shift+x` (macOS) or `ctrl+shift+x` (Linux/Windows)
+3. Search for "Advent of Code Theme"
+4. Click "Install"
