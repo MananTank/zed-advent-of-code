@@ -4,4 +4,4 @@ version = "0.1.0"
 schema_version = 1
 authors = ["Manan Tank"]
 description = "A dark theme in the colors of Advent of Code: night-sky navy, green links and gold stars."
-repository = "https://github.com/MananTank/zed-advent-of-code-theme"
+repository = "https://github.com/MananTank/zed-advent-of-code"
