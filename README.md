@@ -5,7 +5,7 @@ _A dark theme in the colors of [Advent of Code](https://adventofcode.com)_
 
 </div>
 
-![Zed with the Advent of Code theme](assets/screenshot.png)
+![Zed with the Advent of Code theme](assets/screenshot.jpg)
 
 Available in **opaque** and **blurred** variants.
 
